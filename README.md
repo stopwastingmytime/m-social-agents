@@ -13,6 +13,7 @@ docker network create target_net
 
 # 2. .env (ключ DeepSeek, параметры SSH)
 cp .env.example .env
+nano .env
 # впишите DEEPSEEK_API_KEY=sk-...
 
 # 3. Поднять агента + учебный сервер
