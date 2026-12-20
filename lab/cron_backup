@@ -1,0 +1,1 @@
+0 3 * * * root pg_dump -U postgres appdb > /var/backups/appdb_$(date +\%Y\%m\%d).sql

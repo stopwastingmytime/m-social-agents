@@ -1,0 +1,8 @@
+Port 22
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+AuthorizedKeysFile /home/ops/.ssh/authorized_keys
+AllowUsers ops
+UsePAM yes
+X11Forwarding no

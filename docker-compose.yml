@@ -1,0 +1,39 @@
+services:
+  agent:
+    build: ./agent
+    container_name: m-social-agent
+    networks:
+      - target_net
+      - internal
+    volumes:
+      - agent_journal:/var/log/agent
+      - agent_memory:/var/lib/agent
+      - agent_state:/var/lib/agent-state
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  target:
+    build: ./lab
+    profiles: ["lab"]
+    container_name: m-social-target
+    hostname: target
+    networks:
+      - target_net
+    volumes:
+      - lab_pgdata:/var/lib/postgresql/data
+      - lab_backups:/var/backups
+    restart: unless-stopped
+
+networks:
+  target_net:
+    external: true
+  internal:
+    driver: bridge
+
+volumes:
+  agent_journal:
+  agent_memory:
+  agent_state:
+  lab_pgdata:
+  lab_backups:

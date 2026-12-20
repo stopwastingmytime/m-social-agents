@@ -1,0 +1,6 @@
+.env
+lab/keys/
+*.pyc
+__pycache__/
+.venv/
+docker-compose.override.yml
